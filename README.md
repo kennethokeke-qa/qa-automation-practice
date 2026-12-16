@@ -55,6 +55,4 @@ npm test
 
 I'm adding tests as I learn: negative checkout cases, more Page Objects, more API checks and a cross-browser run. The commit history shows what was added and when.
 
-The starter version of this project was set up with an AI coding assistant (Claude Code). Tests added after the first commits are my own work.
-
 *Note: `secret_sauce` in the code is the public demo password that saucedemo.com publishes for testers. It is not a real credential.*
