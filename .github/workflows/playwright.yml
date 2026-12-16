@@ -1,9 +1,30 @@
-name: Playwright tests
+name: Quality pipeline
+
 on:
   push:
   pull_request:
+  schedule:
+    - cron: '0 6 * * *'   # every day at 06:00 UTC (07:00 Lagos): a nightly full run
+  workflow_dispatch:       # adds a "Run workflow" button on GitHub
+
 jobs:
-  test:
+  # Stage 1: fast smoke tests. If these fail, nothing else runs.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+
+  # Stage 2: the full regression, only after smoke passes.
+  full:
+    needs: smoke
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -11,6 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
@@ -20,3 +42,13 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  # Stage 3: prove the tests also run inside the Docker container.
+  docker:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t qa-practice .
+      - run: docker run --rm qa-practice npx playwright test --grep @smoke

@@ -3,7 +3,7 @@ import { LoginPage, USERS } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 
 test.describe('Login', () => {
-  test('a normal user can log in and see the products', async ({ page }) => {
+  test('a normal user can log in and see the products', { tag: '@smoke' }, async ({ page }) => {
     const login = new LoginPage(page);
     await login.open();
     await login.login(USERS.standard, USERS.password);

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // API testing: no browser, just requests. Uses a free public practice API.
 const API = 'https://jsonplaceholder.typicode.com';
 
-test('GET a post returns 200 and the right shape', async ({ request }) => {
+test('GET a post returns 200 and the right shape', { tag: '@smoke' }, async ({ request }) => {
   const res = await request.get(`${API}/posts/1`);
   expect(res.status()).toBe(200);
   const body = await res.json();

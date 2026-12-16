@@ -24,7 +24,7 @@ test('sorting by price low to high really sorts the prices', async ({ page }) =>
   expect(prices).toEqual(sorted);
 });
 
-test('a full checkout ends with a thank-you message', async ({ page }) => {
+test('a full checkout ends with a thank-you message', { tag: '@smoke' }, async ({ page }) => {
   const inventory = new InventoryPage(page);
   await inventory.addToCart('sauce-labs-backpack');
   await inventory.openCart();

@@ -7,7 +7,8 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
-    baseURL: 'https://www.saucedemo.com',
+    // Change the site under test without editing code: BASE_URL=https://staging.example.com npm test
+    baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
     // The practice site marks elements with data-test="...", so getByTestId() uses that.
     testIdAttribute: 'data-test',
     screenshot: 'only-on-failure',
