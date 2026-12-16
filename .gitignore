@@ -2,3 +2,7 @@ node_modules/
 test-results/
 playwright-report/
 blob-report/
+
+# Private notes, kept on this computer only
+LEARNING-PLAN.md
+baseline/
